@@ -3,7 +3,7 @@ import { Search } from "@/interfaces/search";
 import React from "react";
 import { Image, TextInput, View } from "react-native";
 
-const SearchBar = ({ placeholder, onPress }: Search) => {
+const SearchBar = ({ placeholder, onPress, value, onChangeText }: Search) => {
   return (
     <View className="flex-row items-center bg-dark-200 rounded-full px-5 py-5">
       <Image
@@ -15,8 +15,8 @@ const SearchBar = ({ placeholder, onPress }: Search) => {
       <TextInput
         onPress={onPress}
         placeholder={placeholder}
-        value=""
-        onChange={() => {}}
+        value={value}
+        onChangeText={onChangeText}
         placeholderTextColor="#a8b5db"
         className="flex-1 ml-2 text-white"
       />
