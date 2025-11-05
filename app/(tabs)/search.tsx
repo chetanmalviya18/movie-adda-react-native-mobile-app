@@ -22,15 +22,18 @@ const Search = () => {
     const timeOutID = setTimeout(async () => {
       if (searchQuery.trim()) {
         await loadMovies();
-        if (movies?.[0] && movies?.length > 0) {
-          updateSearchCount(searchQuery, movies[0]);
-        }
       } else {
         reset();
       }
     }, 500);
     return () => clearTimeout(timeOutID);
   }, [searchQuery]);
+
+  useEffect(() => {
+    if (movies?.[0] && movies?.length > 0) {
+      updateSearchCount(searchQuery, movies[0]);
+    }
+  }, [movies]);
   return (
     <View className="flex-1 bg-primary">
       <Image source={images.bg} className="flex-1 absolute w-full z-0" />
