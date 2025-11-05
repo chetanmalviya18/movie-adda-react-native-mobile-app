@@ -3,6 +3,7 @@ import SearchBar from "@/components/SearchBar";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { fetchMovies } from "@/services/api";
+import { updateSearchCount } from "@/services/appwrite";
 import useFetch from "@/services/useFetch";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Image, Text, View } from "react-native";
@@ -21,6 +22,9 @@ const Search = () => {
     const timeOutID = setTimeout(async () => {
       if (searchQuery.trim()) {
         await loadMovies();
+        if (movies?.[0] && movies?.length > 0) {
+          updateSearchCount(searchQuery, movies[0]);
+        }
       } else {
         reset();
       }
